@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cerne — Simplesmente Rústico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--fundo:#e4e7e2;--sup:#f6f7f4;--linha:#c6cbc3;--tx:#2a241e;--sv:#6a655d;--cu:#a8622b;--cud:#7a4219;--bt:#a8622b;--bth:#84481b;--wa:#35523f;--al:#a3362b;--cx:#dcdfd8;--inp:#fff;--r:6px;--ft:"Bitter",Georgia,serif;--fc:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--fundo:#1b1814;--sup:#27221c;--linha:#463e34;--tx:#ece6dc;--sv:#a89f92;--cu:#c98544;--cud:#e0a566;--bt:#8a4f1c;--bth:#a35e24;--wa:#2d5a40;--al:#e0796d;--cx:#211d18;--inp:#1b1814}}
+:root[data-theme="dark"]{--fundo:#1b1814;--sup:#27221c;--linha:#463e34;--tx:#ece6dc;--sv:#a89f92;--cu:#c98544;--cud:#e0a566;--bt:#8a4f1c;--bth:#a35e24;--wa:#2d5a40;--al:#e0796d;--cx:#211d18;--inp:#1b1814}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tx);font:15px/1.5 var(--fc)}
+h1,h2,h3{font-family:var(--ft);line-height:1.2;margin:0}h1{font-size:1.6rem}h2{font-size:1.15rem}h3{font-size:.98rem}
+:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.top{background:repeating-linear-gradient(93deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),linear-gradient(#33291f,#231c16);color:#efe8dd;border-bottom:4px solid #c58b5c}
+.top-in{max-width:1500px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bw{display:flex;align-items:center;gap:14px;min-width:0}.logo{height:56px;width:auto;border-radius:4px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.4)}.marca{font:700 1.2rem var(--ft);color:#fff;display:block}.demo{font-size:.78rem;color:#d9cfc0;display:block}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:#d9cfc0;text-decoration:none;padding:7px 13px;border-radius:var(--r);font-weight:500}nav a:hover{background:rgba(255,255,255,.1);color:#fff}nav a[aria-current=page]{background:#a8622b;color:#fff}
+main{max-width:1500px;margin:0 auto;padding:22px 20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.head p{margin:4px 0 0;color:var(--sv)}
+.pn{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:18px}.pn+.pn{margin-top:18px}.pn>h2{margin-bottom:12px}
+.btn{appearance:none;border:1px solid var(--bt);background:var(--bt);color:#fff;font:600 .88rem var(--fc);padding:9px 15px;border-radius:var(--r);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--bth);border-color:var(--bth)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--cud);border-color:var(--cu)}.btn.sec:hover{background:rgba(154,91,36,.12)}
+.btn.wa{background:var(--wa);border-color:var(--wa)}.btn.ghost{background:transparent;border-color:transparent;color:var(--al);font-weight:500}.btn.ghost:hover{background:rgba(163,54,43,.12)}
+.btn.sm{padding:5px 10px;font-size:.8rem}.btn.blk{width:100%;padding:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:500;color:var(--sv);min-width:0}
+input,select{font:400 .95rem var(--fc);color:var(--tx);background:var(--inp);border:1px solid var(--linha);border-radius:var(--r);padding:8px 10px;width:100%;min-width:0}
+input:focus,select:focus{border-color:var(--cu)}
+.gf{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.aj{font-size:.8rem;color:var(--sv);margin:6px 0 0}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);margin-bottom:22px}
+.sum div{padding:16px 20px}.sum div+div{border-left:1px solid var(--linha)}.sum span{display:block;color:var(--sv);font-size:.85rem}.sum strong{display:block;font:700 1.6rem var(--ft)}.sum small{color:var(--sv)}.sum .ok strong{color:var(--wa)}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;align-items:start;scroll-snap-type:x proximity;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.col{scroll-snap-align:start}.dk{display:none}.onb{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:color-mix(in srgb,var(--cu) 14%,var(--sup));border:1px solid var(--cu);border-left-width:4px;border-radius:var(--r);padding:14px 16px;margin-bottom:18px}.onb[hidden]{display:none}.onb p{margin:2px 0 0;color:var(--sv);font-size:.9rem}.onb strong{font-family:var(--ft)}.mb{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#231c16;color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:10px}.mb span{font-size:.8rem;color:#d9cfc0;display:block}.mb strong{font:700 1.2rem var(--ft)}
+.col{background:var(--cx);border-radius:var(--r)}
+.reg{height:10px;border-radius:var(--r) var(--r) 0 0;background-color:color-mix(in srgb,var(--et) 20%,var(--cx));background-image:repeating-linear-gradient(90deg,var(--et) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,var(--et) 0 2px,transparent 2px 30px);background-size:100% 5px,100% 10px;background-position:0 100%,0 100%;background-repeat:no-repeat}
+.col[data-s=ORCAMENTO]{--et:#7d6f5f}.col[data-s=APROVADO]{--et:#4f8a68}.col[data-s=CORTE]{--et:#b8702f}.col[data-s=ACABAMENTO]{--et:#a0648c}.col[data-s=ENTREGUE]{--et:#3d7f9c}
+.ch{padding:10px 12px 2px;display:flex;justify-content:space-between;align-items:baseline}.ct{padding:0 12px 8px;font-size:.85rem;color:var(--sv)}.cb{padding:0 8px 10px;display:flex;flex-direction:column;gap:8px}
+.vz{padding:12px 6px;font-size:.85rem;color:var(--sv);text-align:center}
+.card{background:var(--sup);border:1px solid var(--linha);border-left:4px solid var(--et);border-radius:var(--r);padding:12px}
+.card h3{overflow-wrap:anywhere}.card .cl{font-size:.85rem;color:var(--sv);margin:0 0 8px}
+.card dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.85rem}.card dt{color:var(--sv)}.card dd{margin:0;text-align:right;overflow-wrap:anywhere}.card .val{font:700 1.08rem var(--ft)}
+.ac{display:flex;flex-wrap:wrap;gap:6px}.ac .btn{flex:1 1 auto}
+.lo{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.peca{border:1px solid var(--linha);border-left:4px solid var(--cu);border-radius:var(--r);background:var(--sup);padding:12px}.peca+.peca{margin-top:10px}
+.pc{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.c3{grid-column:span 3}.c2{grid-column:span 2}
+.pr{margin:8px 0 0;font-size:.85rem;color:var(--sv)}.pr b{color:var(--tx)}
+.rs{position:sticky;top:12px}.rs .ln{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--linha);font-size:.92rem}.rs .ln span:first-child{color:var(--sv)}
+.pf{margin:12px 0;padding:14px;background:#231c16;color:#fff;border-radius:var(--r)}.pf span{display:block;font-size:.82rem;color:#d9cfc0}.pf strong{font:700 1.8rem var(--ft)}.rs .btn+.btn{margin-top:8px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.g2 .pn+.pn{margin-top:0}
+.tw{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px;border-bottom:1px solid var(--linha)}th{color:var(--sv);font-size:.82rem}td input{width:105px;padding:5px 8px}.nm{text-align:right}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 32px))}
+.tt{background:#231c16;color:#fff;padding:11px 15px;border-radius:var(--r);border-left:4px solid #4f8a68;font-size:.9rem}.tt.err{border-left-color:#e0796d}
+dialog{background:var(--sup);color:var(--tx);border:1px solid var(--linha);border-radius:var(--r);padding:18px;width:min(520px,calc(100vw - 32px))}
+dialog pre{white-space:pre-wrap;font:400 .9rem/1.5 var(--fc);background:var(--cx);padding:12px;border-radius:var(--r);margin:12px 0}dialog .ac{justify-content:flex-end}dialog .ac .btn{flex:0 0 auto}
+@media(max-width:1000px){.lo,.g2{grid-template-columns:1fr}.rs{position:static}.mb{display:flex}#v-novo{padding-bottom:76px}#toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:720px){main{padding:14px}.top-in{flex-direction:column;align-items:stretch;padding:10px 14px;gap:10px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav a{text-align:center;padding:9px 4px;font-size:.88rem}.logo{height:46px}.marca{font-size:1.05rem}.demo{font-size:.72rem}h1{font-size:1.35rem}.head .btn{width:100%}.sum{grid-template-columns:1fr}.sum div+div{border-left:0;border-top:1px solid var(--linha)}.kb{grid-auto-columns:84%;scroll-snap-type:x mandatory}.dk{display:block}.pn{padding:14px}.gf,.pg{grid-template-columns:1fr}.c3,.c2{grid-column:auto}input,select{font-size:16px;min-height:44px}.btn{min-height:42px}.card .ac .btn{flex:1 1 calc(50% - 6px)}
+table,thead,tbody,tr,td{display:block}thead{display:none}tr{padding:8px 0;border-bottom:1px solid var(--linha)}td{border:0;padding:4px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right}td::before{content:attr(data-label);color:var(--sv);font-size:.82rem;text-align:left}td input{width:60%}td:last-child .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="bw"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="20 62 160 70" role="img" aria-label="Simplesmente Rústico">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf9663"/>
+      <stop offset="1" stop-color="#bb7f4f"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="62" width="160" height="70" fill="url(#lg)"/>
+  <path d="M20 79H180M20 106H180M20 124.5H180" stroke="#7a4420" stroke-opacity=".22" stroke-width="1" fill="none"/>
+  <path d="M26 70c30-3 52 2 80-1s52 2 70-1M24 95c34 2 60-2 90 1s44-1 62 1M30 114c28-2 56 2 84 0s40 1 60-1" stroke="#7a4420" stroke-opacity=".12" stroke-width=".8" fill="none"/>
+  <g fill="none" stroke="#111" stroke-width="2.2">
+    <path d="M106.2 78H169.8"/>
+    <path d="M103 74.8L106.2 78L103 81.2L99.8 78ZM173 74.8L176.2 78L173 81.2L169.8 78Z"/>
+    <path d="M34.2 120H97.8"/>
+    <path d="M31 116.8L34.2 120L31 123.2L27.8 120ZM101 116.8L104.2 120L101 123.2L97.8 120Z"/>
+  </g>
+  <g fill="#111" font-family="Montserrat, 'Work Sans', 'Helvetica Neue', Arial, sans-serif" font-weight="800">
+    <circle cx="58.4" cy="87.6" r="1.7"/>
+    <text x="65" y="92" font-size="11" textLength="79" lengthAdjust="spacingAndGlyphs">SIMPLESMENTE</text>
+    <text x="54" y="115" font-size="20.5" textLength="88" lengthAdjust="spacingAndGlyphs">RÚSTICO</text>
+  </g></svg><div><span class="marca">Cerne</span><span class="demo">Simplesmente Rústico · Controle de produção e orçamentos</span></div></div>
+  <nav aria-label="Principal"><a href="#producao" data-v="producao">Produção</a><a href="#novo" data-v="novo">Novo orçamento</a><a href="#cadastros" data-v="cadastros">Cadastros</a></nav>
+</div></header>
+<main>
+<section id="v-producao" hidden>
+  <div class="head"><div><h1>Linha de produção</h1><p>Acompanhe cada móvel do orçamento até a entrega.</p></div><a class="btn" href="#novo">+ Novo orçamento</a></div>
+  <div class="sum">
+    <div><span>Orçamentos abertos</span><strong id="s1"></strong><small id="q1"></small></div>
+    <div><span>Em produção</span><strong id="s2"></strong><small id="q2"></small></div>
+    <div class="ok"><span>Faturamento entregue</span><strong id="s3"></strong><small id="q3"></small></div>
+  </div>
+  <p class="aj dk">Deslize para o lado para ver todas as etapas →</p>
+  <div class="kb" id="kb"></div>
+</section>
+
+<section id="v-novo" hidden>
+  <div class="head"><div><h1>Novo orçamento</h1><p>Informe as peças e as medidas. O preço é calculado enquanto você digita.</p></div></div>
+  <div class="onb" id="onb" role="status" hidden><div><strong>Antes de criar um orçamento</strong><p>Cadastre pelo menos 1 cliente e 1 madeira (com o preço do m³).</p><p id="onb-st"></p></div><a class="btn" href="#cadastros">Ir para Cadastros</a></div>
+  <div class="lo">
+    <form id="f-orc" novalidate>
+      <div class="pn"><h2>Projeto</h2><div class="gf">
+        <label>Cliente<select id="cli"></select></label>
+        <label>Título do projeto<input id="tit" maxlength="150" placeholder="Ex.: Mesa Cascata Cumaru 2,40m"></label>
+        <label>Prazo de entrega (dias)<input id="prazo" type="number" min="1" step="1" value="15"></label>
+      </div></div>
+      <div class="pn"><h2>Peças</h2><div id="pecas"></div><div style="margin-top:12px"><button type="button" class="btn sec" id="add">+ Adicionar peça</button></div></div>
+      <div class="pn"><h2>Mão de obra e margem</h2><div class="gf">
+        <label>Mão de obra (R$)<input id="mao" type="number" min="0" step="0.01" value="0"></label>
+        <label>Margem de lucro (%)<input id="mg" type="number" min="0" step="0.01" value="30"></label>
+      </div></div>
+    </form>
+    <aside class="pn rs" aria-label="Resumo do orçamento"><h2>Resumo</h2>
+      <div class="ln"><span>Cubagem total</span><span id="r1"></span></div>
+      <div class="ln"><span>Custo de material</span><span id="r2"></span></div>
+      <div class="ln"><span>Mão de obra</span><span id="r3"></span></div>
+      <div class="ln"><span>Custo base</span><span id="r4"></span></div>
+      <div class="ln"><span>Margem de lucro</span><span id="r5"></span></div>
+      <div class="pf"><span>Preço final ao cliente</span><strong id="r6"></strong></div>
+      <button type="submit" form="f-orc" class="btn blk">Salvar orçamento</button>
+      <button type="button" class="btn wa blk" id="save-wa">Salvar e enviar no WhatsApp</button>
+    </aside>
+  </div>
+  <div class="mb"><div><span>Preço final</span><strong id="r7"></strong></div><button type="button" class="btn sm" id="mb-go">Ver resumo</button></div>
+</section>
+
+<section id="v-cadastros" hidden>
+  <div class="head"><div><h1>Cadastros</h1><p>Clientes e tabela de preços das madeiras.</p></div></div>
+  <div class="g2">
+    <div class="pn"><h2>Clientes</h2>
+      <form id="f-cli" class="gf" novalidate>
+        <label>Nome<input id="cn" maxlength="150"></label>
+        <label>Telefone com DDD<input id="ct" inputmode="numeric" placeholder="92999999999"></label>
+        <label>Bairro<input id="cb" maxlength="100"></label>
+        <button class="btn" type="submit">Salvar cliente</button>
+      </form>
+      <div class="tw"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Bairro</th></tr></thead><tbody id="t-cli"></tbody></table></div>
+    </div>
+    <div class="pn"><h2>Madeiras e preço do m³</h2>
+      <form id="f-mad" class="gf" novalidate>
+        <label>Espécie<input id="me" maxlength="100" placeholder="Ex.: Jatobá"></label>
+        <label>Preço do m³ (R$)<input id="mp" type="number" min="0.01" step="0.01"></label>
+        <label>Estoque (m³)<input id="mt" type="number" min="0" step="0.0001" value="0"></label>
+        <button class="btn" type="submit">Salvar madeira</button>
+      </form>
+      <p class="aj">Alterar o preço vale para novos orçamentos. Os já salvos mantêm o valor calculado.</p>
+      <div class="tw"><table><thead><tr><th>Espécie</th><th class="nm">Preço do m³</th><th class="nm">Estoque</th><th></th></tr></thead><tbody id="t-mad"></tbody></table></div>
+    </div>
+  </div>
+  <div class="pn" style="margin-top:18px"><h2>Backup dos dados</h2>
+    <p class="aj" style="margin:0 0 12px">Seus dados ficam salvos neste navegador. Exporte um backup para guardá-los ou levá-los a outro computador ou navegador.</p>
+    <div class="ac">
+      <button type="button" class="btn sec sm" id="bk-exp">Exportar backup (JSON)</button>
+      <button type="button" class="btn sec sm" id="bk-imp">Importar backup (JSON)</button>
+      <button type="button" class="btn ghost sm" id="bk-clr">Limpar todos os dados</button>
+    </div>
+    <input type="file" id="bk-file" accept="application/json,.json" hidden>
+  </div>
+</section>
+</main>
+
+<dialog id="wa"><h2>Mensagem para o cliente</h2><pre id="wa-msg"></pre>
+  <div class="ac"><button class="btn sec" id="wa-x" type="button">Fechar</button><a class="btn wa" id="wa-a" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Utilitários e regras de negócio (espelham services.py) ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const m3=n=>Number(n||0).toLocaleString("pt-BR",{minimumFractionDigits:4,maximumFractionDigits:4});
+const mf=n=>Number(n||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const nf=n=>Number(n||0).toLocaleString("pt-BR",{maximumFractionDigits:2});
+const rd=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:0};
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+const calc=(p,preco)=>{const v=p.c*(p.l/100)*(p.e/100)*p.qtd*(1+p.perda/100);return{vol:v,sub:r2(v*preco+p.extras)}};
+const total=(subs,mao,mg)=>r2((subs.reduce((a,b)=>a+b,0)+mao)*(1+mg/100));
+const toast=(m,t)=>{const d=document.createElement("div");d.className="tt"+(t?" err":"");d.textContent=m;$("#toast").appendChild(d);setTimeout(()=>d.remove(),t?6000:3200)};
+const ORD=["ORCAMENTO","APROVADO","CORTE","ACABAMENTO","ENTREGUE"],NOME={ORCAMENTO:"Orçamento",APROVADO:"Aprovado",CORTE:"Corte",ACABAMENTO:"Acabamento",ENTREGUE:"Entregue"};
+
+/* ---------- Banco de dados local (localStorage) ---------- */
+const CHAVE="marcenaria_db_v1";
+const db={clientes:[],madeiras:[],orcamentos:[]};
+let seq=0,seqC=0,seqM=0,avisouStorage=false;
+function validarBackup(d){
+ const nums=(o,ks)=>ks.every(k=>Number.isFinite(o[k]));
+ const ok=d&&Array.isArray(d.clientes)&&Array.isArray(d.madeiras)&&Array.isArray(d.orcamentos)
+  &&d.clientes.every(c=>Number.isInteger(c.id)&&typeof c.nome==="string"&&/^\d{10,11}$/.test(String(c.tel)))
+  &&d.madeiras.every(m=>Number.isInteger(m.id)&&typeof m.especie==="string"&&Number.isFinite(m.preco)&&m.preco>0&&Number.isFinite(m.estoque)&&m.estoque>=0)
+  &&d.orcamentos.every(o=>Number.isInteger(o.id)&&d.clientes.some(c=>c.id===o.clienteId)&&ORD.includes(o.status)&&typeof o.titulo==="string"&&nums(o,["total","mao","margem","prazo"])&&Array.isArray(o.itens)&&o.itens.length>0
+   &&o.itens.every(i=>typeof i.desc==="string"&&d.madeiras.some(m=>m.id===i.madeiraId)&&nums(i,["qtd","c","l","e","perda","extras","vol","sub"])));
+ if(!ok)throw new Error("O arquivo não parece um backup válido deste sistema.");
+}
+function aplicarDados(d){
+ validarBackup(d);
+ db.clientes=d.clientes;db.madeiras=d.madeiras;db.orcamentos=d.orcamentos;
+ seq=Math.max(+d.seq||0,0,...db.orcamentos.map(o=>o.id));
+ seqC=Math.max(+d.seqC||0,0,...db.clientes.map(c=>c.id));
+ seqM=Math.max(+d.seqM||0,0,...db.madeiras.map(m=>m.id));
+}
+const pacote=()=>({v:1,clientes:db.clientes,madeiras:db.madeiras,orcamentos:db.orcamentos,seq,seqC,seqM});
+function persistir(){
+ try{localStorage.setItem(CHAVE,JSON.stringify(pacote()))}
+ catch(e){if(!avisouStorage){avisouStorage=true;toast("Não foi possível salvar no navegador. Exporte um backup para não perder os dados.","err")}}
+}
+function carregar(){
+ let raw=null;
+ try{raw=localStorage.getItem(CHAVE)}catch(e){}
+ if(!raw)return; // primeiro acesso: tudo vazio
+ try{aplicarDados(JSON.parse(raw))}catch(e){toast("Os dados salvos neste navegador estão ilegíveis. Importe um backup, se tiver um.","err")}
+}
+carregar();
+const cliente=id=>db.clientes.find(c=>c.id===id),madeira=id=>db.madeiras.find(m=>m.id===id);
+
+/* ---------- Navegação por abas (hash) ---------- */
+function rota(){
+ const v=["producao","novo","cadastros"].includes(location.hash.slice(1))?location.hash.slice(1):"producao";
+ $$("main>section").forEach(s=>s.hidden=s.id!=="v-"+v);
+ $$("nav a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(v==="novo"){avisoOnb();opcoes()}
+ render();
+}
+
+function avisoOnb(){
+ const f=[];if(!db.clientes.length)f.push("cliente");if(!db.madeiras.length)f.push("madeira");
+ $("#onb").hidden=!f.length;$("#onb-st").textContent=f.length?"Falta cadastrar: "+f.join(" e ")+".":"";
+}
+
+/* ---------- Dashboard ---------- */
+const soma=l=>l.reduce((a,o)=>a+o.total,0),pl=(n,s,p)=>n+" "+(n===1?s:p);
+function render(){
+ const ab=db.orcamentos.filter(o=>o.status==="ORCAMENTO"),pr=db.orcamentos.filter(o=>["APROVADO","CORTE","ACABAMENTO"].includes(o.status)),en=db.orcamentos.filter(o=>o.status==="ENTREGUE");
+ $("#s1").textContent=brl(soma(ab));$("#q1").textContent=pl(ab.length,"orçamento aguardando resposta","orçamentos aguardando resposta");
+ $("#s2").textContent=brl(soma(pr));$("#q2").textContent=pl(pr.length,"pedido na oficina","pedidos na oficina");
+ $("#s3").textContent=brl(soma(en));$("#q3").textContent=pl(en.length,"pedido entregue","pedidos entregues");
+ $("#kb").innerHTML=ORD.map(s=>{const l=db.orcamentos.filter(o=>o.status===s);
+  return `<section class="col" data-s="${s}" aria-label="${NOME[s]}"><div class="reg"></div><div class="ch"><h2>${NOME[s]}</h2><span>${l.length}</span></div><div class="ct">${brl(soma(l))}</div><div class="cb">${l.length?l.map(card).join(""):'<p class="vz">Nenhum pedido nesta etapa.</p>'}</div></section>`}).join("");
+ $("#t-cli").innerHTML=!db.clientes.length?'<tr><td colspan="3" class="vz">Nenhum cliente cadastrado ainda.</td></tr>':db.clientes.map(c=>`<tr><td data-label="Nome">${esc(c.nome)}</td><td data-label="Telefone">${esc(fone(c.tel))}</td><td data-label="Bairro">${esc(c.bairro||"—")}</td></tr>`).join("");
+ $("#t-mad").innerHTML=!db.madeiras.length?'<tr><td colspan="4" class="vz">Nenhuma madeira cadastrada ainda.</td></tr>':db.madeiras.map(m=>`<tr data-id="${m.id}"><td data-label="Espécie">${esc(m.especie)}</td><td class="nm" data-label="Preço do m³"><input data-k="preco" type="number" min="0.01" step="0.01" value="${m.preco.toFixed(2)}" aria-label="Preço do m³ de ${esc(m.especie)}"></td><td class="nm" data-label="Estoque (m³)"><input data-k="estoque" type="number" min="0" step="0.0001" value="${m.estoque.toFixed(4)}" aria-label="Estoque de ${esc(m.especie)}"></td><td data-label=""><button class="btn sm sec" data-a="upd">Atualizar</button></td></tr>`).join("");
+}
+const fone=t=>t.length===11?`(${t.slice(0,2)}) ${t.slice(2,7)}-${t.slice(7)}`:t.length===10?`(${t.slice(0,2)}) ${t.slice(2,6)}-${t.slice(6)}`:t;
+function card(o){
+ const i=ORD.indexOf(o.status),a=ORD[i-1],p=ORD[i+1],c=cliente(o.clienteId);
+ return `<article class="card" data-id="${o.id}"><h3>${esc(o.titulo)}</h3><p class="cl">${esc(c.nome)}${c.bairro?" · "+esc(c.bairro):""}</p><dl><dt>Madeira</dt><dd>${esc([...new Set(o.itens.map(x=>madeira(x.madeiraId).especie))].join(", "))}</dd><dt>Cubagem</dt><dd>${m3(o.itens.reduce((s,x)=>s+x.vol,0))} m³</dd><dt>Peças</dt><dd>${o.itens.length}</dd><dt>Prazo</dt><dd>${o.prazo} dias</dd><dt>Valor</dt><dd class="val">${brl(o.total)}</dd></dl><div class="ac">${p?`<button class="btn sm" data-a="mv" data-to="${p}">Avançar para ${NOME[p]}</button>`:""}${a?`<button class="btn sm sec" data-a="mv" data-to="${a}">Voltar para ${NOME[a]}</button>`:""}<button class="btn sm wa" data-a="wa">Enviar no WhatsApp</button><button class="btn sm ghost" data-a="del">Excluir</button></div></article>`;
+}
+$("#kb").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;
+ const o=db.orcamentos.find(x=>x.id===+b.closest(".card").dataset.id),a=b.dataset.a;
+ if(a==="mv"){o.status=b.dataset.to;persistir();toast(`“${o.titulo}” movido para ${NOME[o.status]}.`);render()}
+ if(a==="wa")abrirWa(o);
+ if(a==="del"&&confirm(`Excluir o orçamento “${o.titulo}”?`)){db.orcamentos=db.orcamentos.filter(x=>x!==o);persistir();toast("Orçamento excluído.");render()}
+});
+
+/* ---------- WhatsApp ---------- */
+function msgWa(o){
+ const c=cliente(o.clienteId);
+ return [`Olá, ${c.nome.trim().split(/\s+/)[0]}! Tudo bem?`,"","Segue o orçamento do seu móvel sob medida:","",`*${o.titulo}*`,`Madeira: ${[...new Set(o.itens.map(x=>madeira(x.madeiraId).especie))].join(", ")}`,"Peças:",...o.itens.map(x=>`• ${x.desc}: ${x.qtd}x ${mf(x.c)} m × ${nf(x.l)} × ${nf(x.e)} cm`),"",`Prazo de entrega: ${o.prazo} dias`,`*Valor total: ${brl(o.total)}*`,"","Fico à disposição para qualquer dúvida e aguardo sua aprovação!"].join("\n").replace(/\u00a0/g," ");
+}
+function abrirWa(o){
+ const m=msgWa(o);$("#wa-msg").textContent=m;
+ $("#wa-a").href=`https://wa.me/55${cliente(o.clienteId).tel}?text=${encodeURIComponent(m)}`;
+ $("#wa").showModal();
+}
+$("#wa-x").onclick=()=>$("#wa").close();
+
+/* ---------- Novo orçamento ---------- */
+const opMad=()=>'<option value="">Selecione…</option>'+db.madeiras.map(m=>`<option value="${m.id}">${esc(m.especie)} — ${brl(m.preco)}/m³</option>`).join("");
+function opcoes(){
+ const c=$("#cli").value;$("#cli").innerHTML='<option value="">Selecione…</option>'+db.clientes.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join("");$("#cli").value=c;
+ $$(".peca [data-f=mad]").forEach(s=>{const v=s.value;s.innerHTML=opMad();s.value=v});recalc();
+}
+function addPeca(){
+ const d=document.createElement("div");d.className="peca";
+ d.innerHTML=`<div class="pc"><h3>Peça</h3><button type="button" class="btn sm ghost" data-rm>Remover</button></div><div class="pg">
+ <label class="c3">Descrição<input data-f="desc" maxlength="150" placeholder="Ex.: Tampo principal"></label>
+ <label class="c3">Espécie da madeira<select data-f="mad">${opMad()}</select></label>
+ <label class="c2">Comprimento (m)<input data-f="c" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 2,40"></label>
+ <label class="c2">Largura (cm)<input data-f="l" type="number" min="0" step="0.01"></label>
+ <label class="c2">Espessura (cm)<input data-f="e" type="number" min="0" step="0.01"></label>
+ <label class="c2">Quantidade<input data-f="qtd" type="number" min="1" step="1" value="1"></label>
+ <label class="c2">Perda (%)<input data-f="perda" type="number" min="0" max="100" step="0.01" value="15"></label>
+ <label class="c2">Insumos extras (R$)<input data-f="extras" type="number" min="0" step="0.01" value="0"></label></div>
+ <p class="pr">Volume final: <b data-o="v">0,0000 m³</b> · Subtotal: <b data-o="s">R$ 0,00</b></p>`;
+ $("#pecas").appendChild(d);numerar();recalc();
+}
+const numerar=()=>$$(".peca h3").forEach((h,i)=>h.textContent="Peça "+(i+1));
+const lerPeca=el=>{const f=k=>el.querySelector(`[data-f=${k}]`).value;return{desc:f("desc").trim(),mad:+f("mad")||0,c:rd(f("c")),l:rd(f("l")),e:rd(f("e")),qtd:Math.max(0,parseInt(f("qtd"),10)||0),perda:rd(f("perda")),extras:rd(f("extras"))}};
+function recalc(){
+ let cub=0,mat=0;
+ $$(".peca").forEach(el=>{const p=lerPeca(el),m=madeira(p.mad),r=calc(p,m?m.preco:0);el.querySelector("[data-o=v]").textContent=m3(r.vol)+" m³";el.querySelector("[data-o=s]").textContent=brl(r.sub);cub+=r.vol;mat+=r.sub});
+ const mao=rd($("#mao").value),base=mat+mao,t=r2(base*(1+rd($("#mg").value)/100));
+ $("#r1").textContent=m3(cub)+" m³";$("#r2").textContent=brl(mat);$("#r3").textContent=brl(mao);$("#r4").textContent=brl(base);$("#r5").textContent=brl(t-base);$("#r6").textContent=brl(t);$("#r7").textContent=brl(t);
+}
+function salvar(wa){
+ try{
+  const cid=+$("#cli").value,t=$("#tit").value.trim();
+  if(!cid)throw"Selecione o cliente.";if(t.length<2)throw"Informe o título do projeto.";
+  const ps=$$(".peca").map(lerPeca);
+  ps.forEach((p,i)=>{const n="Peça "+(i+1);if(!p.desc)throw n+": descreva a peça.";if(!p.mad)throw n+": escolha a espécie da madeira.";if(p.c<=0||p.l<=0||p.e<=0)throw n+": comprimento, largura e espessura devem ser maiores que zero.";if(p.qtd<1)throw n+": a quantidade mínima é 1.";if(p.perda>100)throw n+": a perda deve ficar entre 0 e 100%."});
+  const mao=rd($("#mao").value),margem=rd($("#mg").value);
+  // Como no back-end: recalcula tudo a partir do preço atual da madeira antes de “gravar”.
+  const itens=ps.map(p=>{const r=calc(p,madeira(p.mad).preco);return{madeiraId:p.mad,desc:p.desc,qtd:p.qtd,c:p.c,l:p.l,e:p.e,perda:p.perda,extras:p.extras,vol:+r.vol.toFixed(4),sub:r.sub}});
+  const o={id:++seq,clienteId:cid,titulo:t,status:"ORCAMENTO",mao,margem,prazo:Math.max(1,parseInt($("#prazo").value,10)||15),itens,total:total(itens.map(i=>i.sub),mao,margem)};
+  db.orcamentos.unshift(o);persistir();toast(`Orçamento salvo: ${brl(o.total)}.`);
+  $("#tit").value="";$("#mao").value=0;$("#mg").value=30;$("#prazo").value=15;$("#pecas").innerHTML="";addPeca();
+  location.hash="producao";if(wa)abrirWa(o);
+ }catch(e){toast(typeof e==="string"?e:e.message,"err")}
+}
+$("#add").onclick=addPeca;
+$("#pecas").addEventListener("click",e=>{if(!e.target.closest("[data-rm]"))return;if($$(".peca").length===1)return toast("O orçamento precisa de ao menos uma peça.","err");e.target.closest(".peca").remove();numerar();recalc()});
+$("#f-orc").addEventListener("input",recalc);$("#f-orc").addEventListener("change",recalc);
+$("#f-orc").addEventListener("submit",e=>{e.preventDefault();salvar(false)});
+$("#save-wa").onclick=()=>salvar(true);
+$("#mb-go").onclick=()=>$(".rs").scrollIntoView({behavior:"smooth"});
+
+/* ---------- Cadastros ---------- */
+$("#ct").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,11));
+$("#f-cli").addEventListener("submit",e=>{e.preventDefault();
+ const nome=$("#cn").value.trim(),tel=$("#ct").value;
+ if(nome.length<2)return toast("Informe o nome do cliente.","err");
+ if(![10,11].includes(tel.length))return toast("Informe o telefone com DDD (10 ou 11 números).","err");
+ db.clientes.push({id:++seqC,nome,tel,bairro:$("#cb").value.trim()||null});persistir();e.target.reset();toast("Cliente salvo.");render()});
+$("#f-mad").addEventListener("submit",e=>{e.preventDefault();
+ const especie=$("#me").value.trim(),preco=parseFloat($("#mp").value);
+ if(especie.length<2)return toast("Informe a espécie da madeira.","err");
+ if(!(preco>0))return toast("Informe um preço do m³ maior que zero.","err");
+ if(db.madeiras.some(m=>m.especie.toLowerCase()===especie.toLowerCase()))return toast(`Já existe uma madeira cadastrada com a espécie “${especie}”.`,"err");
+ db.madeiras.push({id:++seqM,especie,preco,estoque:parseFloat($("#mt").value)||0});persistir();e.target.reset();toast("Madeira salva.");render()});
+$("#t-mad").addEventListener("click",e=>{
+ const b=e.target.closest("[data-a=upd]");if(!b)return;
+ const tr=b.closest("tr"),m=madeira(+tr.dataset.id),p=parseFloat(tr.querySelector("[data-k=preco]").value),s=parseFloat(tr.querySelector("[data-k=estoque]").value);
+ if(!(p>0))return toast("O preço do m³ deve ser maior que zero.","err");if(!(s>=0))return toast("O estoque não pode ser negativo.","err");
+ m.preco=p;m.estoque=s;persistir();toast(`Preço de ${m.especie} atualizado para ${brl(p)}/m³.`);
+});
+
+$("#bk-exp").onclick=()=>{
+ const blob=new Blob([JSON.stringify({...pacote(),exportadoEm:new Date().toISOString()},null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-marcenaria-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Backup exportado.");
+};
+$("#bk-imp").onclick=()=>$("#bk-file").click();
+$("#bk-file").addEventListener("change",e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{
+  const d=JSON.parse(r.result);validarBackup(d);
+  if(!confirm("Importar este backup substitui todos os dados atuais deste navegador. Continuar?"))return;
+  aplicarDados(d);persistir();rota();toast("Backup importado.");
+ }catch(err){toast(err instanceof SyntaxError?"O arquivo não é um JSON válido.":err.message,"err")}};
+ r.readAsText(f);
+});
+$("#bk-clr").onclick=()=>{
+ if(!confirm("Apagar TODOS os clientes, madeiras e orçamentos deste navegador? Esta ação não pode ser desfeita. Se quiser guardar seus dados, exporte um backup antes."))return;
+ db.clientes=[];db.madeiras=[];db.orcamentos=[];seq=seqC=seqM=0;
+ try{localStorage.removeItem(CHAVE)}catch(e){}
+ rota();toast("Todos os dados foram apagados.");
+};
+
+addPeca();
+addEventListener("hashchange",rota);rota();
+</script>
+</body>
+</html>
